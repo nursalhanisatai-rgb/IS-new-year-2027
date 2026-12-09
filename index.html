@@ -62,7 +62,7 @@ button,.wish{
 button:hover{transform:scale(1.04)}
 footer{padding:25px;color:#a9c9df;font:12px Arial;letter-spacing:3px}
 #gate{
- position:fixed;inset:0;background:#041326ee;z-index:10;
+ position:fixed;inset:0;background:#041326ee;z-index:10; 
  display:flex;align-items:center;justify-content:center;padding:20px;
 }
 .panel{
@@ -180,6 +180,242 @@ function music(){
  }
  play();
 }
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YSA — Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#061329;color:white;font-family:Arial}
+canvas{display:block}
+#ui{position:fixed;inset:0;text-align:center;pointer-events:none}
+h1{font-size:clamp(25px,6vw,48px);margin-top:25px;text-shadow:0 0 18px #65dfff}
+#msg{font-size:18px}
+#hint{position:absolute;bottom:20px;width:100%;font-size:13px}
+#gate{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#10294a;padding:25px;border:1px solid #70dfff;border-radius:18px;text-align:center;width:85%;max-width:320px}
+input{padding:12px;width:100%;border:0;border-radius:9px;margin:10px 0}
+button{padding:12px 22px;border:0;border-radius:20px;background:#32d18a;font-weight:bold}
+#music{position:fixed;right:12px;top:12px}
+</style>
+</head>
+<body>
+<div id="ui">
+<h1>✨ HAPPY NEW YEAR 2027 ✨</h1>
+<p id="msg">YSA — Жаңа жыл құтты болсын!</p>
+<div id="hint">Экранды саусағыңмен қозғап, шыршаны айналдыр 🎄</div>
+</div>
+
+<div id="gate">
+<h2>🎄 Қош келдің!</h2>
+<p>Атыңды енгіз</p>
+<input id="visitor" placeholder="Сенің атың">
+<button onclick="enterSite()">Кіру ✨</button>
+</div>
+<button id="music">♫ Музыка</button>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x061329);
+scene.fog=new THREE.FogExp2(0x061329,0.018);
+
+const camera=new THREE.PerspectiveCamera(
+55,innerWidth/innerHeight,0.1,100
+);
+camera.position.set(0,4,13);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff,1.5));
+const light=new THREE.PointLight(0x88ccff,100);
+light.position.set(5,8,7);
+scene.add(light);
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YSA — Merry Christmas 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;color:white;text-align:center;
+ font-family:Georgia,serif;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% 35%,#194c68,#081a31 60%,#020814);
+ min-height:100vh;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+header{padding:25px 12px 0;position:relative;z-index:2}
+.logo{letter-spacing:7px;color:#d7edff;font:13px Arial}
+h1{font-size:clamp(35px,8vw,68px);margin:18px 0 5px;text-shadow:0 0 25px #9ceaff}
+.sub{letter-spacing:5px;color:#c8e9ff;font:14px Arial}
+.scene{
+ position:relative;margin:15px auto 0;width:min(420px,95vw);
+ height:420px;display:flex;justify-content:center;align-items:center;
+ perspective:700px;
+}
+.tree{
+ position:relative;width:260px;height:330px;
+ transform-style:preserve-3d;
+ animation:sway 5s ease-in-out infinite;
+ filter:drop-shadow(0 15px 25px #0008);
+}
+@keyframes sway{0%,100%{transform:rotateY(-8deg)}50%{transform:rotateY(8deg)}}
+.star{
+ position:absolute;top:-5px;left:50%;transform:translateX(-50%);
+ font-size:48px;color:#fff4b0;text-shadow:0 0 25px #fff;
+ z-index:4;animation:twinkle 1.5s infinite alternate;
+}
+@keyframes twinkle{to{filter:brightness(1.8);transform:translateX(-50%) scale(1.2)}}
+.branch{
+ position:absolute;left:50%;transform:translateX(-50%);
+ width:0;height:0;border-left:var(--w) solid transparent;
+ border-right:var(--w) solid transparent;border-bottom:var(--h) solid #087a58;
+ filter:drop-shadow(0 8px 5px #001b16);
+}
+.b1{--w:75px;--h:110px;top:35px}
+.b2{--w:105px;--h:130px;top:90px;border-bottom-color:#079267}
+.b3{--w:135px;--h:145px;top:155px;border-bottom-color:#087b56}
+.trunk{position:absolute;top:280px;left:112px;width:36px;height:55px;background:linear-gradient(90deg,#63391f,#a56b3e,#543018)}
+.ornament{position:absolute;font-size:23px;z-index:3;filter:drop-shadow(0 0 7px #fff)}
+.o1{top:95px;left:112px}.o2{top:150px;left:70px}
+.o3{top:175px;left:160px}.o4{top:230px;left:95px}
+.o5{top:240px;left:175px}.o6{top:125px;left:175px}
+.gifts{font-size:35px;margin-top:-3px;filter:drop-shadow(0 0 12px #a9dfff)}
+.message{font-size:17px;color:#d9efff;line-height:1.7;padding:0 15px}
+button,.wish{
+ border:1px solid #b9e7ff;background:linear-gradient(135deg,#fff,#b9dff5);
+ color:#09213b;padding:14px 25px;border-radius:30px;
+ font-size:15px;font-weight:bold;cursor:pointer;margin:10px;
+ box-shadow:0 0 20px #8bd5ff55;
+}
+button:hover{transform:scale(1.04)}
+footer{padding:25px;color:#a9c9df;font:12px Arial;letter-spacing:3px}
+#gate{
+ position:fixed;inset:0;background:#041326ee;z-index:10;
+ display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.panel{
+ width:min(380px,100%);padding:30px 22px;border:1px solid #9ccce8;
+ border-radius:25px;background:linear-gradient(145deg,#163c5b,#07172c);
+ box-shadow:0 0 45px #5abfff44;
+}
+.panel h2{font-size:28px}
+input{
+ width:100%;padding:15px;border-radius:12px;border:1px solid #aacde3;
+ background:#f4faff;font-size:16px;margin:12px 0;
+}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div id="gate">
+ <div class="panel">
+  <div style="font-size:45px">🎄</div>
+  <h2>Welcome to YSA</h2>
+  <p>Жаңа жылдық әлемге қош келдің!</p>
+  <input id="visitor" placeholder="Есіміңді жаз..." maxlength="25">
+  <button onclick="enter()">КІРУ ✨</button>
+ </div>
+</div>
+
+<header>
+ <div class="logo">✦ YSA PRESENTS ✦</div>
+ <h1>MERRY CHRISTMAS</h1>
+ <div class="sub">HAPPY NEW YEAR 2027</div>
+</header>
+
+<div class="scene">
+ <div class="tree">
+  <div class="star">★</div>
+  <div class="branch b1"></div>
+  <div class="branch b2"></div>
+  <div class="branch b3"></div>
+  <div class="trunk"></div>
+  <span class="ornament o1">🔴</span>
+  <span class="ornament o2">✨</span>
+  <span class="ornament o3">🔵</span>
+  <span class="ornament o4">🟡</span>
+  <span class="ornament o5">🔴</span>
+  <span class="ornament o6">⭐</span>
+ </div>
+</div>
+
+<div class="gifts">🎁 🎁 🎁</div>
+<h2 id="welcome">Жаңа жылыңмен! 🤍</h2>
+<p class="message">
+Жаңа жыл жаңа үміт, жаңа қуаныш және бақыт әкелсін!<br>
+2027 жыл керемет жыл болсын! ✨
+</p>
+
+<button onclick="location.href='https://docs.google.com/forms/d/e/1FAIpQLSfti4_jYqpzLNfJXfdYr76lm2VyTdgIpIDIxiZAkYwSBlomog/viewform'">
+💌 ТІЛЕК ҚАЛДЫРУ
+</button>
+
+<button onclick="music()">🎵 MUSIC ON / OFF</button>
+
+<footer>MADE WITH LOVE · YSA · 2027</footer>
+
+<script>
+function enter(){
+ let n=document.getElementById('visitor').value.trim();
+ if(!n){alert('Есіміңді жаз!');return}
+ document.getElementById('welcome').textContent='Қош келдің, '+n+'! 🤍';
+ document.getElementById('gate').style.display='none';
+}
+document.getElementById('visitor').addEventListener('keydown',e=>{
+ if(e.key==='Enter')enter();
+});
+
+const canvas=document.getElementById('snow');
+const ctx=canvas.getContext('2d');
+let flakes=[];
+function resize(){
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ flakes=Array.from({length:100},()=>({
+ x:Math.random()*canvas.width,
+ y:Math.random()*canvas.height,
+ r:1+Math.random()*3,
+ s:.5+Math.random()*1.8
+ }));
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='white';
+ flakes.forEach(f=>{
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+  f.y+=f.s;f.x+=Math.sin(f.y/30)*.4;
+  if(f.y>canvas.height){f.y=-5;f.x=Math.random()*canvas.width}
+ });
+ requestAnimationFrame(draw);
+}
+addEventListener('resize',resize);resize();draw();
+
+let audio=null,osc=null;
+function music(){
+ if(audio){audio.close();audio=null;return}
+ audio=new(window.AudioContext||window.webkitAudioContext)();
+ let notes=[523,659,784,659,587,698,880,698];
+ let i=0;
+ function play(){
+  if(!audio)return;
+  osc=audio.createOscillator();
+  let gain=audio.createGain();
+  osc.frequen
 </script>
 </body>
 </html>
