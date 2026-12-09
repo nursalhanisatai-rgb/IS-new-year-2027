@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152c">
+<title>YSA — Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;overflow:hidden;font-family:Georgia,serif;color:#fff;background:radial-gradient(ellipse at 50% 20%,#214a70 0,#102746 38%,#050d1c 100%);display:grid;place-items:center;text-align:center}
+main{position:relative;z-index:2;padding:28px 18px;width:min(900px,100%)}
+.kicker{font:600 12px/1.4 Arial,sans-serif;letter-spacing:.45em;text-transform:uppercase;color:#d5e8f5}
+h1{font-size:clamp(64px,17vw,150px);line-height:.9;margin:22px 0 12px;color:#fff;text-shadow:0 0 22px #a9dfff,0 0 55px #4e9bd0;letter-spacing:.08em}
+h2{font:300 clamp(18px,4vw,30px) Arial,sans-serif;letter-spacing:.18em;margin:0 0 32px;color:#d8edf9}
+.timer{display:flex;justify-content:center;gap:clamp(8px,3vw,24px);flex-wrap:wrap}
+.unit{min-width:76px;padding:16px 12px;border:1px solid #a8d7ed66;border-radius:14px;background:#ffffff10;backdrop-filter:blur(8px)}
+.num{display:block;font:600 clamp(28px,7vw,48px) Arial,sans-serif;color:#fff}
+small{font:11px Arial,sans-serif;letter-spacing:.18em;color:#b9d9ea;text-transform:uppercase}
+.greeting{margin-top:34px;font:italic 18px Arial,sans-serif;color:#d9effb}
+.tree{font-size:clamp(54px,12vw,100px);margin:20px 0 2px;filter:drop-shadow(0 0 18px #8edcff)}
+footer{margin-top:38px;font:10px Arial,sans-serif;letter-spacing:.3em;color:#91b6ca}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main>
+  <div class="kicker">A little magic for a new beginning</div>
+  <h1>YSA</h1>
+  <h2>HAPPY NEW YEAR 2027</h2>
+  <div class="tree">🎄</div>
+  <div class="timer" aria-label="Countdown to 2027">
+    <div class="unit"><span class="num" id="days">00</span><small>Days</small></div>
+    <div class="unit"><span class="num" id="hours">00</span><small>Hours</small></div>
+    <div class="unit"><span class="num" id="mins">00</span><small>Minutes</small></div>
+    <div class="unit"><span class="num" id="secs">00</span><small>Seconds</small></div>
+  </div>
+  <div class="greeting" id="message">May the new year bring joy, hope and bright beginnings.</div>
+  <footer>✨ MAKE A WISH ✨</footer>
+</main>
+<script>
+const target = new Date('2027-01-01T00:00:00+08:00').getTime();
+function tick(){
+ let d=Math.max(0,target-Date.now());
+ document.getElementById('days').textContent=String(Math.floor(d/86400000)).padStart(2,'0');
+ document.getElementById('hours').textContent=String(Math.floor(d%86400000/3600000)).padStart(2,'0');
+ document.getElementById('mins').textContent=String(Math.floor(d%3600000/60000)).padStart(2,'0');
+ document.getElementById('secs').textContent=String(Math.floor(d%60000/1000)).padStart(2,'0');
+ if(d===0) document.getElementById('message').textContent='Happy New Year 2027! 🎉';
+}
+tick();setInterval(tick,1000);
+const snow=document.getElementById('snow');
+for(let i=0;i<65;i++){let f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*15)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+</script>
+</body>
+</html>
