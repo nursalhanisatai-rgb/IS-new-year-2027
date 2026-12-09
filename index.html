@@ -181,67 +181,7 @@ function music(){
  play();
 }
 
-<!DOCTYPE html>
-<html lang="kk">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YSA — Happy New Year 2027</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#061329;color:white;font-family:Arial}
-canvas{display:block}
-#ui{position:fixed;inset:0;text-align:center;pointer-events:none}
-h1{font-size:clamp(25px,6vw,48px);margin-top:25px;text-shadow:0 0 18px #65dfff}
-#msg{font-size:18px}
-#hint{position:absolute;bottom:20px;width:100%;font-size:13px}
-#gate{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#10294a;padding:25px;border:1px solid #70dfff;border-radius:18px;text-align:center;width:85%;max-width:320px}
-input{padding:12px;width:100%;border:0;border-radius:9px;margin:10px 0}
-button{padding:12px 22px;border:0;border-radius:20px;background:#32d18a;font-weight:bold}
-#music{position:fixed;right:12px;top:12px}
-</style>
-</head>
-<body>
-<div id="ui">
-<h1>✨ HAPPY NEW YEAR 2027 ✨</h1>
-<p id="msg">YSA — Жаңа жыл құтты болсын!</p>
-<div id="hint">Экранды саусағыңмен қозғап, шыршаны айналдыр 🎄</div>
-</div>
 
-<div id="gate">
-<h2>🎄 Қош келдің!</h2>
-<p>Атыңды енгіз</p>
-<input id="visitor" placeholder="Сенің атың">
-<button onclick="enterSite()">Кіру ✨</button>
-</div>
-<button id="music">♫ Музыка</button>
-
-<script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x061329);
-scene.fog=new THREE.FogExp2(0x061329,0.018);
-
-const camera=new THREE.PerspectiveCamera(
-55,innerWidth/innerHeight,0.1,100
-);
-camera.position.set(0,4,13);
-
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-document.body.appendChild(renderer.domElement);
-
-scene.add(new THREE.AmbientLight(0xffffff,1.5));
-const light=new THREE.PointLight(0x88ccff,100);
-light.position.set(5,8,7);
-scene.add(light);
-</script>
-</body>
-</html>
 
 <!DOCTYPE html>
 <html lang="kk">
