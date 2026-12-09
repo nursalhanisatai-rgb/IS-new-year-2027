@@ -1,203 +1,451 @@
-
 <!DOCTYPE html>
-<html lang="kk">
+
+<html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YSA — Happy New Year 2027</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Winter Wonderland 2027</title>
+
 <style>
+
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#061329;color:white;font-family:Arial}
-canvas{display:block}
-#ui{position:fixed;inset:0;text-align:center;pointer-events:none;z-index:2}
-h1{font-size:clamp(25px,6vw,48px);margin:22px 5px 5px;text-shadow:0 0 22px #75dfff}
-#sub{letter-spacing:4px;color:#c8e9ff;font-size:13px}
-#welcome{font-size:18px}
-#hint{position:absolute;bottom:15px;width:100%;font-size:12px;color:#d4eaff}
-#gate{position:fixed;inset:0;z-index:5;background:#041326ed;display:flex;align-items:center;justify-content:center;padding:20px}
-.panel{width:min(350px,100%);padding:28px 22px;text-align:center;border:1px solid #8bdcff;border-radius:22px;background:linear-gradient(145deg,#164366,#07172c)}
-input{width:100%;padding:14px;border:0;border-radius:10px;margin:12px 0;font-size:16px}
-button{pointer-events:auto;border:1px solid #b9e7ff;background:linear-gradient(135deg,#fff,#b9dff5);color:#09213b;padding:12px 20px;border-radius:25px;font-weight:bold;margin:7px}
-#music{position:fixed;right:10px;top:10px;z-index:4}
-#actions{position:fixed;bottom:45px;width:100%;text-align:center;z-index:3}
+
+body{
+
+ margin:0;overflow:hidden;
+
+ background:radial-gradient(circle at 50% 20%,#193b4c,#071522 65%,#020811);
+
+ color:#f8e9c4;font-family:Georgia,serif;
+
+}
+
+canvas{position:fixed;inset:0}
+
+.panel{
+
+ position:fixed;z-index:2;left:50%;bottom:35px;
+
+ transform:translateX(-50%);text-align:center;width:95%;
+
+}
+
+h1{font-size:clamp(30px,6vw,65px);letter-spacing:5px;
+
+ text-shadow:0 0 25px #d7b76b}
+
+#welcome{font-size:19px;margin:20px}
+
+button,input{
+
+ border:1px solid #c9a75e;border-radius:30px;
+
+ padding:13px 22px;background:#102b39;color:#f8e9c4;
+
+ margin:5px;font-size:14px
+
+}
+
+button{cursor:pointer}
+
+button:hover{background:#b28b45;color:#071522}
+
+#gate{
+
+ position:fixed;inset:0;z-index:5;
+
+ display:grid;place-items:center;
+
+ background:rgba(2,10,20,.92);
+
+}
+
+.box{text-align:center;padding:35px;max-width:420px}
+
+.box h2{font-size:32px;color:#e9cb84}
+
+.hidden{display:none!important}
+
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+
 </style>
+
 </head>
+
 <body>
-<div id="ui">
-<h1>✨ MERRY CHRISTMAS ✨</h1>
-<div id="sub">HAPPY NEW YEAR 2027 · YSA</div>
-<p id="welcome">Жаңа жылыңмен! 🤍</p>
-<div id="hint">Экранды саусағыңмен қозғап, шыршаны айналдыр 🎄</div>
-</div>
+
+<canvas id="scene"></canvas>
+
+<canvas id="snow"></canvas>
 
 <div id="gate">
- <div class="panel">
-  <div style="font-size:48px">🎄</div>
-  <h2>WELCOME TO YSA</h2>
-  <p>Жаңа жылдық әлемге қош келдің!</p>
-  <input id="visitor" placeholder="Есіміңді жаз..." maxlength="25">
-  <button onclick="enter()">КІРУ ✨</button>
+
+ <div class="box">
+
+  <h2>✦ A Christmas Wish ✦</h2>
+
+  <p>Enter your name and step into a magical winter world.</p>
+
+  <input id="name" placeholder="Your name">
+
+  <br>
+
+  <button onclick="enterWorld()">ENTER THE MAGIC</button>
+
  </div>
+
 </div>
-<button id="music" onclick="toggleMusic()">♫ MUSIC</button>
-<div id="actions">
-<button onclick="location.href='https://docs.google.com/forms/d/e/1FAIpQLSfti4_jYqpzLNfJXfdYr76lm2VyTdgIpIDIxiZAkYwSBlomog/viewform'">💌 ТІЛЕК ҚАЛДЫРУ</button>
+
+<div class="panel">
+
+ <h1>MERRY CHRISTMAS</h1>
+
+ <div id="welcome">May your days sparkle with joy and light.</div>
+
+ <button onclick="toggleMusic()">♫ PLAY MUSIC</button>
+
+ <button onclick="fireworks()">✧ FIREWORKS</button>
+
+ <button onclick="letter()">✉️ OPEN LETTER</button>
+
+ <button onclick="toggleRotate()">⟳ ROTATE</button>
+
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
-function enter(){
- const n=document.getElementById('visitor').value.trim();
- if(!n){alert('Есіміңді жаз!');return}
- document.getElementById('welcome').textContent='Қош келдің, '+n+'! 🤍';
- document.getElementById('gate').style.display='none';
-}
-document.getElementById('visitor').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
 
-let audio=null;
-function toggleMusic(){
- if(audio){audio.close();audio=null;return}
- audio=new(window.AudioContext||window.webkitAudioContext)();
- let notes=[523,659,784,659,587,698,880,698],i=0;
- function play(){
-  if(!audio)return;
-  const o=audio.createOscillator(),g=audio.createGain();
-  o.type='sine';o.frequency.value=notes[i++%notes.length];
-  g.gain.value=.025;o.connect(g);g.connect(audio.destination);
-  o.start();o.stop(audio.currentTime+.22);
-  setTimeout(play,350);
- }
- play();
-}
-</script>
+// PERSONAL GREETING
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+function enterWorld(){
+
+ let n=document.getElementById("name").value.trim();
+
+ document.getElementById("welcome").innerText=
+
+ n ? "Merry Christmas, "+n+"! May all your dreams come true." :
+
+ "May your days sparkle with joy and light.";
+
+ document.getElementById("gate").classList.add("hidden");
+
+}
+
+// 3D SCENE
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x061329);
-scene.fog=new THREE.FogExp2(0x061329,.018);
 
-const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);
-camera.position.set(0,5,15);
-camera.lookAt(0,4,0);
+scene.background=new THREE.Color(0x071522);
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-document.body.appendChild(renderer.domElement);
+scene.fog=new THREE.FogExp2(0x071522,.025);
 
-scene.add(new THREE.AmbientLight(0xffffff,1.5));
-const lamp=new THREE.PointLight(0x88ccff,110,35);
-lamp.position.set(5,9,7);scene.add(lamp);
-const gold=new THREE.PointLight(0xffbb55,70,25);
-gold.position.set(-5,5,4);scene.add(gold);
+const camera=new THREE.PerspectiveCamera(
 
-const floor=new THREE.Mesh(
- new THREE.CircleGeometry(35,64),
- new THREE.MeshStandardMaterial({color:0xdceeff})
+ 60,innerWidth/innerHeight,.1,1000
+
 );
-floor.rotation.x=-Math.PI/2;
-floor.position.y=-.15;scene.add(floor);
 
-const tree=new THREE.Group();scene.add(tree);
+camera.position.set(0,5,13);
+
+const renderer=new THREE.WebGLRenderer({
+
+ canvas:document.getElementById("scene"),antialias:true
+
+});
+
+renderer.setSize(innerWidth,innerHeight);
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+scene.add(new THREE.AmbientLight(0xffffff,.8));
+
+const light=new THREE.PointLight(0xffd58a,2,40);
+
+light.position.set(4,8,5);
+
+scene.add(light);
+
+// TREE
+
+const tree=new THREE.Group();
+
+scene.add(tree);
+
+for(let i=0;i<5;i++){
+
+ const geometry=new THREE.ConeGeometry(2.8-i*.42,2.5,9);
+
+ const material=new THREE.MeshStandardMaterial({
+
+  color:i%2?0x164d43:0x0d392f,
+
+  roughness:.8
+
+ });
+
+ const layer=new THREE.Mesh(geometry,material);
+
+ layer.position.y=i*1.25;
+
+ tree.add(layer);
+
+}
 
 const trunk=new THREE.Mesh(
- new THREE.CylinderGeometry(.35,.48,1.5,16),
- new THREE.MeshStandardMaterial({color:0x754323})
+
+ new THREE.CylinderGeometry(.35,.5,1.5,10),
+
+ new THREE.MeshStandardMaterial({color:0x75452b})
+
 );
-trunk.position.y=.6;tree.add(trunk);
 
-for(let i=0;i<5;i++){
- const cone=new THREE.Mesh(
-  new THREE.ConeGeometry(2.8-i*.43,3.1,48),
-  new THREE.MeshStandardMaterial({color:[0x07552d,0x08743b,0x098348,0x08703b,0x07552d][i]})
- );
- cone.position.y=2+i*1.3;tree.add(cone);
-}
+trunk.position.y=-.8;
 
-// Жұлдыз
+tree.add(trunk);
+
+// GOLDEN STAR
+
 const star=new THREE.Mesh(
- new THREE.OctahedronGeometry(.48),
- new THREE.MeshStandardMaterial({color:0xffdf55,emissive:0xffaa00,emissiveIntensity:1.5})
+
+ new THREE.OctahedronGeometry(.55),
+
+ new THREE.MeshStandardMaterial({
+
+  color:0xffd46b,metalness:.8,roughness:.2,
+
+  emissive:0x8a5b13
+
+ })
+
 );
-star.position.y=9;tree.add(star);
 
-// Түрлі түсті шырша ойыншықтары
-const colors=[0xff3333,0xffd700,0x33ccff,0xff66cc];
+star.position.y=6.1;
+
+tree.add(star);
+
+// TREE LIGHTS
+
 for(let i=0;i<100;i++){
- const y=1.4+Math.random()*7;
- const r=2.55-(y-1.4)*.29;
- const a=Math.random()*Math.PI*2;
+
+ const y=Math.random()*5.8;
+
+ const radius=2.5-y*.35;
+
+ const angle=i*2.4;
+
  const ball=new THREE.Mesh(
-  new THREE.SphereGeometry(.11,12,12),
-  new THREE.MeshStandardMaterial({color:colors[i%4],emissive:colors[i%4],emissiveIntensity:.35})
+
+  new THREE.SphereGeometry(.065,8,8),
+
+  new THREE.MeshStandardMaterial({
+
+   color:[0xffd36a,0xffffff,0x75d9ff][i%3],
+
+   emissive:[0xffb52e,0xffffff,0x1766aa][i%3]
+
+  })
+
  );
- ball.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+
+ ball.position.set(
+
+  Math.cos(angle)*radius,y,
+
+  Math.sin(angle)*radius
+
+ );
+
  tree.add(ball);
+
 }
 
-// Сыйлықтар
-for(let i=0;i<5;i++){
- const box=new THREE.Mesh(
-  new THREE.BoxGeometry(.85,.75,.85),
-  new THREE.MeshStandardMaterial({color:colors[i%4]})
- );
- box.position.set(-2.8+i*1.4,.35,2);scene.add(box);
+// GROUND
+
+const ground=new THREE.Mesh(
+
+ new THREE.CircleGeometry(20,64),
+
+ new THREE.MeshStandardMaterial({color:0xe8f2f5})
+
+);
+
+ground.rotation.x=-Math.PI/2;
+
+ground.position.y=-1.6;
+
+scene.add(ground);
+
+// SNOW
+
+const snowCanvas=document.getElementById("snow");
+
+const ctx=snowCanvas.getContext("2d");
+
+let flakes=[];
+
+function resizeSnow(){
+
+ snowCanvas.width=innerWidth;
+
+ snowCanvas.height=innerHeight;
+
+ flakes=Array.from({length:160},()=>({
+
+  x:Math.random()*innerWidth,
+
+  y:Math.random()*innerHeight,
+
+  r:Math.random()*3+1,
+
+  s:Math.random()*1.5+.4
+
+ }));
+
 }
 
-// Қар бөлшектері
-const snowCount=1200;
-const positions=new Float32Array(snowCount*3);
-for(let i=0;i<snowCount;i++){
- positions[i*3]=(Math.random()-.5)*24;
- positions[i*3+1]=Math.random()*18;
- positions[i*3+2]=(Math.random()-.5)*24;
-}
-const snowGeo=new THREE.BufferGeometry();
-snowGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.055}));
-scene.add(snow);
+resizeSnow();
 
-// Саусақпен айналдыру
-let dragging=false,lastX=0,rotation=0;
-renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX});
-addEventListener('pointerup',()=>dragging=false);
-addEventListener('pointermove',e=>{
- if(!dragging)return;
- rotation+=(e.clientX-lastX)*.009;
- lastX=e.clientX;
-});
-let zoom=0;
-renderer.domElement.addEventListener('wheel',e=>{
- zoom=Math.max(-3,Math.min(5,zoom+e.deltaY*.004));
- camera.position.z=15+zoom;
-});
+function drawSnow(){
+
+ ctx.clearRect(0,0,snowCanvas.width,snowCanvas.height);
+
+ ctx.fillStyle="rgba(255,255,255,.8)";
+
+ flakes.forEach(f=>{
+
+  ctx.beginPath();
+
+  ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+
+  ctx.fill();
+
+  f.y+=f.s;
+
+  f.x+=Math.sin(f.y*.01)*.5;
+
+  if(f.y>innerHeight){f.y=-5;f.x=Math.random()*innerWidth}
+
+ });
+
+ requestAnimationFrame(drawSnow);
+
+}
+
+drawSnow();
+
+// FIREWORKS
+
+function fireworks(){
+
+ for(let i=0;i<35;i++){
+
+  const p=new THREE.Mesh(
+
+   new THREE.SphereGeometry(.07,6,6),
+
+   new THREE.MeshBasicMaterial({color:0xffd36a})
+
+  );
+
+  p.position.set(
+
+   (Math.random()-.5)*10,
+
+   Math.random()*7+2,
+
+   (Math.random()-.5)*5
+
+  );
+
+  scene.add(p);
+
+  setTimeout(()=>scene.remove(p),1200);
+
+ }
+
+}
+
+// LETTER
+
+function letter(){
+
+ alert("May this Christmas bring you love, happiness, peace and unforgettable memories. ✨");
+
+}
+
+// MUSIC
+
+let musicOn=false;
+
+let audio=null;
+
+function toggleMusic(){
+
+ if(!audio){
+
+  audio=new Audio("PASTE_YOUR_MUSIC_LINK_HERE");
+
+  audio.loop=true;
+
+ }
+
+ if(musicOn){
+
+  audio.pause();
+
+  musicOn=false;
+
+ }else{
+
+  audio.play().catch(()=>alert("Add your music link first."));
+
+  musicOn=true;
+
+ }
+
+}
+
+// ROTATION
+
+let rotating=true;
+
+function toggleRotate(){rotating=!rotating}
+
+// ANIMATION
 
 function animate(){
+
  requestAnimationFrame(animate);
- if(!dragging)rotation+=.002;
- tree.rotation.y=rotation;
- star.rotation.y+=.02;
- star.rotation.z+=.01;
- const p=snow.geometry.attributes.position.array;
- for(let i=0;i<snowCount;i++){
-  p[i*3+1]-=.035;
-  if(p[i*3+1]<0)p[i*3+1]=18;
- }
- snow.geometry.attributes.position.needsUpdate=true;
+
+ if(rotating)tree.rotation.y+=.003;
+
+ star.rotation.y+=.015;
+
  renderer.render(scene,camera);
+
 }
+
 animate();
 
-addEventListener('resize',()=>{
+window.addEventListener("resize",()=>{
+
  camera.aspect=innerWidth/innerHeight;
+
  camera.updateProjectionMatrix();
+
  renderer.setSize(innerWidth,innerHeight);
+
+ resizeSnow();
+
 });
+
 </script>
+
 </body>
+
 </html>
-
-
-
